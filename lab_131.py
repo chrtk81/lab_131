@@ -65,93 +65,34 @@ class Circle(Figure):
     def area(self):
         return math.pi * self.r ** 2
 
-figures = []
+for i in range(1, 4):
+    figures = []
+    with open(f"input0{i}.txt", "r", encoding="utf-8") as file:
+        for line in file:
+            data = line.split()
+            if not data:
+                continue
+            figure_type = data[0]
+            nums = list(map(float, data[1:]))
 
-with open("input01.txt", "r", encoding="utf-8") as file:
-    for line in file:
-        data = line.split()
-        figure_type = data[0]
-        nums = list(map(float, data[1:]))
-        if figure_type == "Triangle":
-            figures.append(Triangle(*nums))
-        elif figure_type == "Rectangle":
-            figures.append(Rectangle(*nums))
-        elif figure_type == "Trapeze":
-            figures.append(Trapeze(*nums))
-        elif figure_type == "Parallelogram":
-            figures.append(Parallelogram(*nums))
-        elif figure_type == "Circle":
-            figures.append(Circle(*nums))
+            if figure_type == "Triangle":
+                figures.append(Triangle(*nums))
+            elif figure_type == "Rectangle":
+                figures.append(Rectangle(*nums))
+            elif figure_type == "Trapeze":
+                figures.append(Trapeze(*nums))
+            elif figure_type == "Parallelogram":
+                figures.append(Parallelogram(*nums))
+            elif figure_type == "Circle":
+                figures.append(Circle(*nums))
+    if figures:
+        max_area_figure = max(figures, key=lambda x: x.area())
+        max_perimeter_figure = max(figures, key=lambda x: x.perimeter())
 
-max_area_figure = max(figures, key=lambda x: x.area())
-max_perimeter_figure = max(figures, key=lambda x: x.perimeter())
+        print("Найбільша площа:", round(max_area_figure.area(), 2))
+        print("Найбільший периметр:", round(max_perimeter_figure.perimeter(), 2))
 
-print("Найбільша площа:", round(max_area_figure.area(), 2))
-print("Найбільший периметр:", round(max_perimeter_figure.perimeter(), 2))
-
-with open("output01.txt", "w", encoding="utf-8") as file:
-    file.write("Найбільша площа: " + type(max_area_figure).__name__ +
-               " = " + str(round(max_area_figure.area(), 2)) + "\n")
-    file.write("Найбільший периметр: " + type(max_perimeter_figure).__name__ +
-               " = " + str(round(max_perimeter_figure.perimeter(), 2)))
-
-figures = []
-
-with open("input02.txt", "r", encoding="utf-8") as file:
-    for line in file:
-        data = line.split()
-        figure_type = data[0]
-        nums = list(map(float, data[1:]))
-        if figure_type == "Triangle":
-            figures.append(Triangle(*nums))
-        elif figure_type == "Rectangle":
-            figures.append(Rectangle(*nums))
-        elif figure_type == "Trapeze":
-            figures.append(Trapeze(*nums))
-        elif figure_type == "Parallelogram":
-            figures.append(Parallelogram(*nums))
-        elif figure_type == "Circle":
-            figures.append(Circle(*nums))
-
-max_area_figure = max(figures, key=lambda x: x.area())
-max_perimeter_figure = max(figures, key=lambda x: x.perimeter())
-
-print("Найбільша площа:", round(max_area_figure.area(), 2))
-print("Найбільший периметр:", round(max_perimeter_figure.perimeter(), 2))
-
-with open("output02.txt", "w", encoding="utf-8") as file:
-    file.write("Найбільша площа: " + type(max_area_figure).__name__ +
-               " = " + str(round(max_area_figure.area(), 2)) + "\n")
-    file.write("Найбільший периметр: " + type(max_perimeter_figure).__name__ +
-               " = " + str(round(max_perimeter_figure.perimeter(), 2)))
-
-figures = []
-
-with open("input03.txt", "r", encoding="utf-8") as file:
-    for line in file:
-        data = line.split()
-        figure_type = data[0]
-        nums = list(map(float, data[1:]))
-        if figure_type == "Triangle":
-            figures.append(Triangle(*nums))
-        elif figure_type == "Rectangle":
-            figures.append(Rectangle(*nums))
-        elif figure_type == "Trapeze":
-            figures.append(Trapeze(*nums))
-        elif figure_type == "Parallelogram":
-            figures.append(Parallelogram(*nums))
-        elif figure_type == "Circle":
-            figures.append(Circle(*nums))
-
-max_area_figure = max(figures, key=lambda x: x.area())
-max_perimeter_figure = max(figures, key=lambda x: x.perimeter())
-
-print("Найбільша площа:", round(max_area_figure.area(), 2))
-print("Найбільший периметр:", round(max_perimeter_figure.perimeter(), 2))
-
-with open("output03.txt", "w", encoding="utf-8") as file:
-    file.write("Найбільша площа: " + type(max_area_figure).__name__ +
-               " = " + str(round(max_area_figure.area(), 2)) + "\n")
-    file.write("Найбільший периметр: " + type(max_perimeter_figure).__name__ +
-               " = " + str(round(max_perimeter_figure.perimeter(), 2)))
-
+        with open(f"output0{i}.txt", "w", encoding="utf-8") as file:
+            file.write(f"Найбільша площа: {type(max_area_figure).__name__} = {round(max_area_figure.area(), 2)}\n")
+            file.write(
+                f"Найбільший периметр: {type(max_perimeter_figure).__name__} = {round(max_perimeter_figure.perimeter(), 2)}")
